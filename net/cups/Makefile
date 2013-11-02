@@ -450,13 +450,13 @@ define Package/cups/install
 	$(INSTALL_DIR) $(1)/usr/share/cups/mime
 	$(CP) $(PKG_INSTALL_DIR)/usr/share/cups/mime/* $(1)/usr/share/cups/mime/
 	### Do not install any docs.
-	# $(INSTALL_DIR) $(1)/usr/share/doc/cups
-	# $(CP) $(PKG_INSTALL_DIR)/usr/share/doc/cups/index.html \
-	# 	$(1)/usr/share/doc/cups/
-	# $(CP) $(PKG_INSTALL_DIR)/usr/share/doc/cups/*.css \
-	# 	$(1)/usr/share/doc/cups/
-	# $(CP) $(PKG_INSTALL_DIR)/usr/share/doc/cups/images \
-	# 	$(1)/usr/share/doc/cups/
+	$(INSTALL_DIR) $(1)/usr/share/doc/cups
+	$(CP) $(PKG_INSTALL_DIR)/usr/share/doc/cups/index.html \
+	 	$(1)/usr/share/doc/cups/
+	$(CP) $(PKG_INSTALL_DIR)/usr/share/doc/cups/*.css \
+	 	$(1)/usr/share/doc/cups/
+	$(CP) $(PKG_INSTALL_DIR)/usr/share/doc/cups/images \
+	 	$(1)/usr/share/doc/cups/
 	$(INSTALL_DIR) $(1)/usr/sbin
 	# overwrite default config with our own
 	$(CP) ./files/etc/cups/* $(1)/etc/cups/
